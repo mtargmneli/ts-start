@@ -274,7 +274,7 @@
             <p>განაცხადი</p>
           </div>
 
-          <form id="applicationForm" action="https://formspree.io/f/xpgqoyyn" method="POST">
+          <form action="https://formspree.io/f/xpqgoyyn" method="POST">
             <div class="success" id="successNote">მადლობა! განაცხადი წარმატებით გაიგზავნა.</div>
 
             <input name="first_name" placeholder="სახელი" required>
@@ -308,42 +308,6 @@
 
   <footer>© მთარგმნელის პროფესიული სტარტი</footer>
 
-  <script>
-    const form = document.getElementById('applicationForm');
-    const note = document.getElementById('successNote');
-
-    form.addEventListener('submit', async function(e){
-      e.preventDefault();
-      const data = new FormData(form);
-      const button = form.querySelector('button');
-      button.disabled = true;
-      button.textContent = 'იგზავნება...';
-
-      try {
-        const res = await fetch(form.action, {
-          method: 'POST',
-          body: data,
-          headers: { 'Accept': 'application/json' }
-        });
-
-        if (res.ok) {
-          form.reset();
-          note.style.display = 'block';
-          button.textContent = 'განაცხადი გაიგზავნა ✓';
-        } else {
-          button.textContent = 'სცადეთ თავიდან';
-          alert('ფორმის გაგზავნა ვერ მოხერხდა. სცადეთ თავიდან.');
-        }
-      } catch(err) {
-        button.textContent = 'სცადეთ თავიდან';
-        alert('კავშირის შეცდომა. სცადეთ თავიდან.');
-      }
-
-      setTimeout(() => {
-        button.disabled = false;
-        button.textContent = 'განაცხადის გაგზავნა';
-      }, 3500);
-    });
-  </script>
+  
 </body>
 </html>
